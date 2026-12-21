@@ -70,3 +70,9 @@ option = {
     }
 }
 ```
+
+### SVG 渲染器的渐进式渲染 [[[#svg-progressive-rendering]]]
+
+从 ECharts 6.1.0 开始，只有 Canvas 渲染器支持渐进式渲染。SVG 渲染器会忽略 [`progressive` 配置项](${optionPath}series-scatter.progressive)，这也适用于通过 `ssr: true` 和 `renderToSVGString()` 在服务端生成 SVG 的场景。
+
+如果之前设置 `progressive: 0` 是为了让服务端生成的 SVG 包含所有数据点（见 [#17165](https://github.com/apache/echarts/issues/17165)），那么升级到 6.1.0 或更高版本后，只用于 SVG 的配置可以移除这个设置。如果仍在使用 ECharts 6.0.x 或 v5，或者配置也用于需要关闭渐进式渲染的 Canvas 图表，请保留该设置。
