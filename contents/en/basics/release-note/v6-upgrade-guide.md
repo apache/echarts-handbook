@@ -70,3 +70,9 @@ option = {
     }
 }
 ```
+
+### Progressive Rendering with SVG [[[#svg-progressive-rendering]]]
+
+Starting in ECharts 6.1.0, progressive rendering is available only with the Canvas renderer. The SVG renderer ignores [the `progressive` option](${optionPath}series-scatter.progressive), including when you render SVG on the server with `ssr: true` and `renderToSVGString()`.
+
+If you set `progressive: 0` to make sure a server-rendered SVG includes all points (see [#17165](https://github.com/apache/echarts/issues/17165)), you can remove that workaround from SVG-only configurations on 6.1.0 and later. Keep it if you still use ECharts 6.0.x or v5, or if you share the configuration with a Canvas chart where you want to disable progressive rendering.
